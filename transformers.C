@@ -67,7 +67,7 @@ void inicializarPersonagens(void) {
     // OPTIMUS PRIME
     strcpy(autobots[0].equipe, "Autobots");
     strcpy(autobots[0].nome, "Optimus Prime");
-    autobots[0].vida = 120;
+    autobots[0].vida = 100;
     autobots[0].ataque = 28;
     autobots[0].defesa = 25;
 
@@ -82,7 +82,7 @@ void inicializarPersonagens(void) {
     // HOUND
     strcpy(autobots[2].equipe, "Autobots");
     strcpy(autobots[2].nome, "Hound");
-    autobots[2].vida = 140;
+    autobots[2].vida = 100;
     autobots[2].ataque = 25;
     autobots[2].defesa = 30;
 
@@ -92,14 +92,14 @@ void inicializarPersonagens(void) {
     // MEGATRON
     strcpy(decepticons[0].equipe, "Decepticons");
     strcpy(decepticons[0].nome, "Megatron");
-    decepticons[0].vida = 130;
+    decepticons[0].vida = 100;
     decepticons[0].ataque = 32;
     decepticons[0].defesa = 25;
 
     // GALVATRON
     strcpy(decepticons[1].equipe, "Decepticons");
     strcpy(decepticons[1].nome, "Galvatron");
-    decepticons[1].vida = 115;
+    decepticons[1].vida = 100;
     decepticons[1].ataque = 30;
     decepticons[1].defesa = 20;
 
@@ -226,12 +226,86 @@ Personagem timeDecepticons(void) {
 void fase1(Personagem personagemSelecionado) {
 
     printf("\n=================================================\n");
-    printf("                 FASE 1 - O DESPERTAR                ");
+    printf("                FASE 1 - O INICIO              ");
     printf("\n=================================================\n");
 
+    //historia p autobots
     if (strcmp(personagemSelecionado.equipe, "Autobots") == 0) {
 
         printf("Bem vindo a cidade de Nova York %s !\n", personagemSelecionado.nome);
+        digitar("Nao eh mais a mesma cidade ha anos, depois de muito tempo ajudando"
+                " os humanos, agora eles querem nos cacar. Nossa equipe esta separada em varios"
+                " lugares do mundo, se escondendo para sobreviver");
+
+        int op;
+
+        do {
+            printf("\nO que voce quer fazer? %s", personagemSelecionado.nome, "\n");
+            printf("\n1 - Reunir a equipe\n");
+            printf("2 - Seguir a jornada sozinho\n");
+            scanf("%d", &op);
+
+            if (op < 1 || op > 2) {
+                printf("Opcao invalida! Tente novamente");
+            }
+
+            else if (op == 1) {
+               digitar("Voce emitiu um sinal e seus companheiros receberam! "
+                       "Se encotre com eles na proxima fase!");
+            }
+            else {
+                digitar("Enquanto voce segue a sua joranda sozinho, algo se aproxima no ceu, e um aviao"
+                        " Pior! E o Megatron! Ele disparou uma 2 missil contra voce!");
+
+                personagemSelecionado.vida -=  20;
+                printf("Voce sofreu danos devido a explosao do missil\n");
+                printf("Sua vida esta em %d%%", personagemSelecionado.vida);
+                printf("\nTome cuidado nas proximas fases!\n");
+            }
+
+
+
+        }while (op < 1 || op > 2);
+
+    }
+
+
+    //historia p decepticon
+    else {
+
+        printf("Bem vindo a cidade de Nova York %s !\n", personagemSelecionado.nome);
+        digitar("Voce se aliou aos humanos e os convenceu que a raca autobot e uma ameaca para sobrevicencia"
+                " humana. Agora, junto ao humanos voce ira tentar acabar com os autobotos! So que os humanos ainda"
+                " nao sabem que apos eliminar os autobots, voce e os decepticon dominaram a terra.");
+
+        int op;
+
+        do {
+            printf("\nO que voce quer fazer? %s", personagemSelecionado.nome, "\n");
+            printf("\n1 - Ir em busca dos demais decepticons\n");
+            printf("2 - Tentar eliminar um autobot sozinho\n");
+            scanf("%d", &op);
+
+            if (op < 1 || op > 2) {
+                printf("Opcao invalida! Tente novamente");
+            }
+
+            else if (op == 1) {
+                digitar("Voce emitiu um sinal e seus companheiros receberam! "
+                        "Se encotre com eles na proxima fase!");
+            }
+            else {
+                digitar("Voce encontrou o autobot Hound, voce tentou ataca-lo, mas Houd e esperto."
+                        "Ele preparou uma armadilha com granadas e voce se distraiu e pisou no fio que ativou elas!");
+
+                personagemSelecionado.vida -=  20;
+                printf("Voce sofreu danos devido a explosao das granadas\n");
+                printf("Sua vida esta em %d%%", personagemSelecionado.vida);
+                printf("\nTome cuidado nas proximas fases!\n");
+            }
+
+
+        }while (op < 1 || op > 2);
 
     }
 }
@@ -253,7 +327,7 @@ void iniciarCampanha(Personagem personagemSelecionado) {
             switch (fase) {
 
                 case 1:
-                  //  fase1(personagemSelecionado);
+                    fase1(personagemSelecionado);
                     break;
 
                 case 2:
