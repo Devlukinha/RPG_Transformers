@@ -32,9 +32,6 @@ void fase5(Personagem personagemSelecionado);
 void fase6(Personagem personagemSelecionado);
 
 
-
-
-
 int main () {
 
     inicializarPersonagens();
@@ -307,6 +304,23 @@ void fase1(Personagem personagemSelecionado) {
 
         }while (op < 1 || op > 2);
 
+    }
+}
+
+
+// fase 2, onde ha batalha
+
+void fase2(Personagem personagemSelecionado) {
+
+    if (strcmp(personagemSelecionado.equipe, "Autobots") == 0) {
+
+        if (personagemSelecionado.vida > 80) {
+            digitar("Voce decidiu ir atras de seus companheiros, o sinal que voce enviou"
+                    "chegou a todos os integrantes!");
+            printf("Drift - Precisamos nos unir novamente e parar os planos de Megatron\n");
+            printf("Crosshair - Alertar os humanos e mostrar que sao os verdadeiros viloes e que queremos ajudar!");
+            printf("Drift - %s quando voce mandou o sinal e pediu para nos reunirmos, ninguem seguiu voce ne?", personagemSelecionado.nome);
+        }
     }
 }
 
