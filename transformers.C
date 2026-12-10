@@ -312,14 +312,47 @@ void fase1(Personagem personagemSelecionado) {
 
 void fase2(Personagem personagemSelecionado) {
 
+    printf("\n=================================================\n");
+    printf("                FASE 2 - REENCONTRO            ");
+    printf("\n=================================================\n");
+
     if (strcmp(personagemSelecionado.equipe, "Autobots") == 0) {
 
         if (personagemSelecionado.vida > 80) {
             digitar("Voce decidiu ir atras de seus companheiros, o sinal que voce enviou"
                     "chegou a todos os integrantes!");
-            printf("Drift - Precisamos nos unir novamente e parar os planos de Megatron\n");
+            printf("\nDrift - Precisamos nos unir novamente e parar os planos de Megatron\n");
             printf("Crosshair - Alertar os humanos e mostrar que sao os verdadeiros viloes e que queremos ajudar!");
-            printf("Drift - %s quando voce mandou o sinal e pediu para nos reunirmos, ninguem seguiu voce ne?", personagemSelecionado.nome);
+            printf("\nDrift - %s quando voce mandou o sinal e pediu para nos reunirmos, ninguem seguiu voce ne?", personagemSelecionado.nome);
+            printf("%s - nao, eu me cerifiquei que ninguem me seguisse!\n");
+            printf("Drift - Entao o que e isso nas suas costas?\n");
+            digitar("Antes que voce pudesse ver o que era, alguns decepticons chegaram"
+                    "Lockdown esta se aproximando, parece que ele esta com novas armas");
+            printf("Escolha o que deseja fazer: \n");
+            printf(" 1-Atacar\n 2-Defender\n 3-Fugir\n");
+            int op;
+            scanf("%d", &op);
+
+            switch (op) {
+                case 1:
+                    printf("Voce atacou Lockdown e tirou 30%% da vida dele\n");
+                    break;
+
+                case 2:
+                    printf("Voce recebeu um ataque e perdeu 40%% da sua vida\n");
+                    personagemSelecionado.vida -= 40;
+                    printf("Vida atual: %d", personagemSelecionado.vida);
+                    break;
+
+                case 3:
+                    printf("Boa escolha, Lockdown chamou mais reforcos, e importante que voce e sua equipe vao"
+                           "para um lugar seguro para dar continuidade ao plano\n");
+                    break;
+                    default:
+                    printf("Opcao invalida");
+
+            }
+
         }
     }
 }
@@ -345,7 +378,7 @@ void iniciarCampanha(Personagem personagemSelecionado) {
                     break;
 
                 case 2:
-                  //  fase2(personagemSelecionado);
+                    fase2(personagemSelecionado);
                     break;
 
                 case 3:
