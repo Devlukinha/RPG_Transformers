@@ -71,7 +71,7 @@ void inicializarPersonagens(void) {
     // BUMBLEBEE
     strcpy(autobots[1].equipe, "Autobots");
     strcpy(autobots[1].nome, "Bumblebee");
-    autobots[1].vida = 85;
+    autobots[1].vida = 100;
     autobots[1].ataque = 23;
     autobots[1].defesa = 12;
 
@@ -220,16 +220,16 @@ Personagem timeDecepticons(void) {
 }
 
 
-void fase1(Personagem personagemSelecionado) {
+void fase1(Personagem *personagemSelecionado) {
 
     printf("\n=================================================\n");
     printf("                FASE 1 - O INICIO              ");
     printf("\n=================================================\n");
 
     //historia p autobots
-    if (strcmp(personagemSelecionado.equipe, "Autobots") == 0) {
+    if (strcmp(personagemSelecionado->equipe, "Autobots") == 0) {
 
-        printf("Bem vindo a cidade de Nova York %s !\n", personagemSelecionado.nome);
+        printf("Bem vindo a cidade de Nova York %s !\n", personagemSelecionado->nome);
         digitar("Nao eh mais a mesma cidade ha anos, depois de muito tempo ajudando"
                 " os humanos, agora eles querem nos cacar. Nossa equipe esta separada em varios"
                 " lugares do mundo, se escondendo para sobreviver");
@@ -237,7 +237,7 @@ void fase1(Personagem personagemSelecionado) {
         int op;
 
         do {
-            printf("\nO que voce quer fazer? %s", personagemSelecionado.nome, "\n");
+            printf("\nO que voce quer fazer? %s", personagemSelecionado->nome, "\n");
             printf("\n1 - Reunir a equipe\n");
             printf("2 - Seguir a jornada sozinho\n");
             scanf("%d", &op);
@@ -254,9 +254,9 @@ void fase1(Personagem personagemSelecionado) {
                 digitar("Enquanto voce segue a sua joranda sozinho, algo se aproxima no ceu, e um aviao"
                         " Pior! E o Megatron! Ele disparou uma 2 missil contra voce!");
 
-                personagemSelecionado.vida -=  20;
+                personagemSelecionado->vida -=  20;
                 printf("Voce sofreu danos devido a explosao do missil\n");
-                printf("Sua vida esta em %d%%", personagemSelecionado.vida);
+                printf("Sua vida esta em %d%%", personagemSelecionado->vida);
                 printf("\nTome cuidado nas proximas fases!\n");
             }
 
@@ -270,7 +270,7 @@ void fase1(Personagem personagemSelecionado) {
     //historia p decepticon
     else {
 
-        printf("Bem vindo a cidade de Nova York %s !\n", personagemSelecionado.nome);
+        printf("Bem vindo a cidade de Nova York %s !\n", personagemSelecionado->nome);
         digitar("Voce se aliou aos humanos e os convenceu que a raca autobot e uma ameaca para sobrevicencia"
                 " humana. Agora, junto ao humanos voce ira tentar acabar com os autobotos! So que os humanos ainda"
                 " nao sabem que apos eliminar os autobots, voce e os decepticon dominaram a terra.");
@@ -278,7 +278,7 @@ void fase1(Personagem personagemSelecionado) {
         int op;
 
         do {
-            printf("\nO que voce quer fazer? %s", personagemSelecionado.nome, "\n");
+            printf("\nO que voce quer fazer? %s", personagemSelecionado->nome, "\n");
             printf("\n1 - Ir em busca dos demais decepticons\n");
             printf("2 - Tentar eliminar um autobot sozinho\n");
             scanf("%d", &op);
@@ -295,9 +295,9 @@ void fase1(Personagem personagemSelecionado) {
                 digitar("Voce encontrou o autobot Hound, voce tentou ataca-lo, mas Houd e esperto."
                         "Ele preparou uma armadilha com granadas e voce se distraiu e pisou no fio que ativou elas!");
 
-                personagemSelecionado.vida -=  20;
+                personagemSelecionado->vida -=  20;
                 printf("Voce sofreu danos devido a explosao das granadas\n");
-                printf("Sua vida esta em %d%%", personagemSelecionado.vida);
+                printf("Sua vida esta em %d%%", personagemSelecionado->vida);
                 printf("\nTome cuidado nas proximas fases!\n");
             }
 
@@ -310,52 +310,295 @@ void fase1(Personagem personagemSelecionado) {
 
 // fase 2, onde ha batalha
 
-void fase2(Personagem personagemSelecionado) {
+
+void fase2(Personagem *personagemSelecionado) {
 
     printf("\n=================================================\n");
-    printf("                FASE 2 - REENCONTRO            ");
+    printf("                FASE 2 - REENCONTRO              ");
     printf("\n=================================================\n");
 
-    if (strcmp(personagemSelecionado.equipe, "Autobots") == 0) {
+    // HISTORIA DOS AUTOBOTS
+    if (strcmp(personagemSelecionado->equipe, "Autobots") == 0) {
 
-        if (personagemSelecionado.vida > 80) {
-            digitar("Voce decidiu ir atras de seus companheiros, o sinal que voce enviou"
+        if (personagemSelecionado->vida > 80) {
+
+            digitar("Voce decidiu ir atras de seus companheiros, o sinal que voce enviou "
                     "chegou a todos os integrantes!");
-            printf("\nDrift - Precisamos nos unir novamente e parar os planos de Megatron\n");
-            printf("Crosshair - Alertar os humanos e mostrar que sao os verdadeiros viloes e que queremos ajudar!");
-            printf("\nDrift - %s quando voce mandou o sinal e pediu para nos reunirmos, ninguem seguiu voce ne?", personagemSelecionado.nome);
-            printf("%s - nao, eu me cerifiquei que ninguem me seguisse!\n");
+
+            printf("\nDrift - Precisamos nos unir novamente e parar os planos de Megatron!\n");
+            printf("Crosshair - Precisamos alertar os humanos e mostrar que sao os verdadeiros viloes!\n");
+
+            printf("\nDrift - %s, quando voce mandou o sinal e pediu para nos reunirmos, "
+                   "ninguem seguiu voce, ne?\n", personagemSelecionado->nome);
+
+            printf("%s - Nao, eu me certifiquei que ninguem me seguisse!\n",
+                   personagemSelecionado->nome);
+
             printf("Drift - Entao o que e isso nas suas costas?\n");
-            digitar("Antes que voce pudesse ver o que era, alguns decepticons chegaram"
-                    "Lockdown esta se aproximando, parece que ele esta com novas armas");
-            printf("Escolha o que deseja fazer: \n");
-            printf(" 1-Atacar\n 2-Defender\n 3-Fugir\n");
-            int op;
-            scanf("%d", &op);
 
-            switch (op) {
-                case 1:
-                    printf("Voce atacou Lockdown e tirou 30%% da vida dele\n");
-                    break;
+            digitar("Antes que voce pudesse ver o que era, alguns Decepticons chegaram. "
+                    "Lockdown esta se aproximando, parece que ele esta com novas armas!");
 
-                case 2:
-                    printf("Voce recebeu um ataque e perdeu 40%% da sua vida\n");
-                    personagemSelecionado.vida -= 40;
-                    printf("Vida atual: %d", personagemSelecionado.vida);
-                    break;
+        } else {
 
-                case 3:
-                    printf("Boa escolha, Lockdown chamou mais reforcos, e importante que voce e sua equipe vao"
-                           "para um lugar seguro para dar continuidade ao plano\n");
-                    break;
-                    default:
-                    printf("Opcao invalida");
+            digitar("Depois de decidir seguir sozinho, voce continuou sua jornada "
+                    "em busca de pistas sobre os planos de Megatron.");
 
+            digitar("Enquanto atravessava uma regiao destruida, voce percebeu que "
+                    "estava sendo seguido por alguns Decepticons.");
+
+            printf("\n%s - Droga! Eles conseguiram me encontrar!\n",
+                   personagemSelecionado->nome);
+
+            digitar("Lockdown aparece diante de voce e bloqueia seu caminho. "
+                    "Sem seus companheiros por perto, voce precisara enfrentar "
+                    "essa ameaca sozinho!");
+        }
+
+    // HISTORIA DOS DECEPTICONS
+    } else {
+
+        if (personagemSelecionado->vida > 80) {
+
+            digitar("Voce decidiu procurar outros Decepticons para fortalecer "
+                    "o exercito de Megatron.");
+
+            printf("\nMegatron - Finalmente, mais um soldado disposto a cumprir "
+                   "nossa missao!\n");
+
+            digitar("Megatron explica que os humanos estao ajudando os Decepticons "
+                    "a localizar os Autobots.");
+
+            printf("\nMegatron - Precisamos encontrar Starscream e descobrir "
+                   "quais sao seus verdadeiros planos!\n");
+
+            digitar("Durante a reuniao, um grupo de Autobots aparece e interrompe "
+                    "os planos dos Decepticons.");
+
+        } else {
+
+            digitar("Voce decidiu agir sozinho para eliminar um dos Autobots.");
+
+            digitar("Porem, durante sua busca, voce acabou caindo em uma armadilha "
+                    "preparada pelos Autobots.");
+
+            printf("\n%s - Isso nao estava nos meus planos!\n",
+                   personagemSelecionado->nome);
+
+            digitar("Antes que tudo esteja perdido, Starscream aparece e oferece "
+                    "ajuda para tentar parar os Autobots. Porem, ao perceber que "
+                    "se trata de Crosshairs, ele acaba fugindo!");
+        }
+    }
+
+    // ESCOLHAS DO JOGADOR
+    int op;
+
+    do {
+        printf("\nO que voce deseja fazer?\n");
+        printf("1 - Atacar\n");
+        printf("2 - Defender\n");
+        printf("3 - Fugir\n");
+
+        scanf("%d", &op);
+
+        if (op < 1 || op > 3) {
+            printf("\nOpcao invalida! Tente novamente.\n");
+        }
+
+    } while (op < 1 || op > 3);
+
+    switch (op) {
+
+        case 1:
+            if (personagemSelecionado->vida > 1 && personagemSelecionado->vida <=80) {
+                printf("\nVoce lancou um ataque de 30%% ao seu inimigo !\n");
+                printf("\nMas ele ativou o escudo e devolveu o ataque!\n");
+                personagemSelecionado->vida -= 30;
+                printf("\nSua vida atual: %d%%!\n", personagemSelecionado->vida);
             }
+            else {
+                printf("\nVoce atacou seu inimigo e causou 30%% de dano!\n");
+            }
+            break;
+
+        case 2:
+            printf("\nVoce recebeu um ataque de 40%%, mas ativou o escudo e reduziu o ataque para 20%%!\n");
+
+            personagemSelecionado->vida -= 20;
+
+            if (personagemSelecionado->vida < 0) {
+                personagemSelecionado->vida = 0;
+            }
+
+            printf("Vida atual: %d\n", personagemSelecionado->vida);
+            break;
+
+        case 3:
+            digitar("Voce decidiu fugir para evitar mais danos. "
+                    "Sera necessario encontrar um lugar seguro "
+                    "para continuar sua missao!");
+            break;
+    }
+
+}
+
+
+//fase 3, narrativa
+void fase3(Personagem *personagemSelecionado) {
+
+    printf("\n=================================================\n");
+    printf("             FASE 3 - NOVOS PLANOS              ");
+    printf("\n=================================================\n");
+
+    // HISTORIA DOS AUTOBOTS
+    if (strcmp(personagemSelecionado->equipe, "Autobots") == 0) {
+
+        if (personagemSelecionado->vida >= 80) {
+
+            digitar("Depois do confronto com Lockdown, voce e seus companheiros "
+                    "conseguem escapar sem sofrer grandes danos.");
+
+            printf("\nDrift - Precisamos descobrir por que Lockdown esta atras de nos!\n");
+
+            printf("Crosshair - Talvez os humanos saibam alguma coisa sobre os planos dele.\n");
+
+            digitar("A equipe decide procurar informacoes sobre os experimentos "
+                    "realizados pelos humanos com tecnologia Cybertroniana.");
+
+            printf("\n%s - Se descobrirmos o que eles estao escondendo, "
+                   "podemos impedir os planos de Megatron!\n",
+                   personagemSelecionado->nome);
+
+            digitar("Durante a investigacao, voces encontram documentos que revelam "
+                    "a existencia de uma tecnologia capaz de localizar Transformers.");
+
+            printf("\nDrift - Precisamos encontrar essa tecnologia antes que caia "
+                   "nas maos dos Decepticons!\n");
+
+        } else if (personagemSelecionado->vida == 50) {
+
+            digitar("O contra-ataque do escudo de Lockdown deixou voce gravemente "
+                    "danificado.Mas felizmente voce encontrou seus companheiros e eles perceberam que voce precisa de ajuda.");
+
+            printf("\nCrosshair - Voce nao pode continuar assim! Precisamos encontrar "
+                   "um lugar para reparar seus danos.\n");
+
+            digitar("Drift e Crosshair levam voce ate um esconderijo seguro.");
+
+            printf("\nDrift - Enquanto voce se recupera, vamos investigar os planos "
+                   "de Lockdown.\n");
+
+            digitar("Durante a investigacao, seus companheiros descobrem documentos "
+                    "sobre uma tecnologia capaz de localizar Transformers.");
+
+            printf("\nCrosshair - Parece que os humanos estao trabalhando com "
+                   "os Decepticons!\n");
+
+            digitar("Mesmo danificado, voce percebe que essa descoberta pode ser "
+                    "fundamental para impedir os planos de Megatron.");
+
+        } else {
+
+            digitar("Voce e seus companheiros conseguiram escapar do confronto, "
+                    "mas seus danos ainda precisam ser avaliados.");
+
+            digitar("A equipe decide procurar um esconderijo seguro antes de "
+                    "continuar investigando os planos dos Decepticons.");
+
+        }
+
+    // HISTORIA DOS DECEPTICONS
+    } else {
+
+        if (personagemSelecionado->vida > 80) {
+
+            digitar("Depois do confronto com os Autobots, voce e os Decepticons "
+                    "conseguem se reorganizar.");
+
+            printf("\nMegatron - Nao podemos permitir que os Autobots atrapalhem "
+                   "nossos planos!\n");
+
+            digitar("Megatron revela que os humanos estao desenvolvendo uma "
+                    "tecnologia capaz de localizar Transformers.");
+
+            printf("\nMegatron - Precisamos encontrar essa tecnologia e utiliza-la "
+                   "para localizar todos os Autobots!\n");
+
+            digitar("Starscream recebe a missao de investigar onde essa tecnologia "
+                    "esta sendo desenvolvida.");
+
+            printf("\nStarscream - Deixe isso comigo, Megatron!\n");
+
+        } else if (personagemSelecionado->vida == 50) {
+
+            digitar("O confronto anterior deixou voce bastante danificado. "
+                    "O contra-ataque do escudo comprometeu sua estrutura.");
+
+            printf("\nStarscream - Voce deveria ter sido mais cuidadoso!\n");
+
+            digitar("Starscream decide levar voce ate um local seguro para "
+                    "que seus danos sejam reparados.");
+
+            printf("\nMegatron - Nao temos tempo a perder! Precisamos descobrir "
+                   "onde os humanos estao desenvolvendo a tecnologia de rastreamento.\n");
+
+            digitar("Mesmo danificado, voce recebe uma nova missao: ajudar a localizar "
+                    "essa tecnologia antes que os Autobots a encontrem.");
+
+        } else {
+
+            digitar("Depois do confronto, voce percebe que precisa encontrar "
+                    "um lugar seguro para se recuperar.");
+
+            digitar("Os Decepticons decidem investigar os planos dos humanos "
+                    "enquanto voce se recupera.");
 
         }
     }
+
+    // Recuperacao, jogador escolhe se que se recuperar ou continuar historia danificado
+    if (personagemSelecionado->vida == 50) {
+
+        int op;
+
+        do {
+            printf("\nO que deseja fazer?\n");
+            printf("1 - Recuperar os danos (+20 de vida)\n");
+            printf("2 - Continuar a missao danificado\n");
+
+            scanf("%d", &op);
+
+            if (op < 1 || op > 2) {
+                printf("\nOpcao invalida! Tente novamente.\n");
+            }
+
+        } while (op < 1 || op > 2);
+
+        switch (op) {
+
+            case 1:
+                personagemSelecionado->vida += 20;
+
+                digitar("Voce decidiu recuperar seus danos antes de continuar a missao.");
+
+                printf("\nVoce recuperou 20 pontos de vida!");
+                printf("\nVida atual: %d\n", personagemSelecionado->vida);
+                break;
+
+            case 2:
+                digitar("Voce decidiu continuar a missao mesmo estando danificado.");
+
+                printf("\nVoce continua com %d pontos de vida.\n",
+                       personagemSelecionado->vida);
+                break;
+        }
+    }
+
+
 }
+
+
 
 // funcao para iniciar a campanha, contem tambem o mapa das fases
 void iniciarCampanha(Personagem personagemSelecionado) {
@@ -374,27 +617,27 @@ void iniciarCampanha(Personagem personagemSelecionado) {
             switch (fase) {
 
                 case 1:
-                    fase1(personagemSelecionado);
+                    fase1(&personagemSelecionado);
                     break;
 
                 case 2:
-                    fase2(personagemSelecionado);
+                    fase2(&personagemSelecionado);
                     break;
 
                 case 3:
-                  //  fase3(personagemSelecionado);
+                   fase3(&personagemSelecionado);
                     break;
 
                 case 4:
-                   // fase4(personagemSelecionado);
+                   // fase4(&personagemSelecionado);
                     break;
 
                 case 5:
-                   // fase5(personagemSelecionado);
+                   // fase5(&personagemSelecionado);
                     break;
 
                 case 6:
-                   // fase6(personagemSelecionado);
+                   // fase6(&personagemSelecionado);
                     break;
             }
         }
