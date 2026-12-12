@@ -22,14 +22,14 @@ void menu(void);
 void iniciarHistoria(void);
 void iniciarJogo(void);
 Personagem timeAutobots(void);
-Personagem timeDecepticon(void);
+Personagem timeDecepticons(void);
 void iniciarCampanha(Personagem personagemSelecionado);
-void fase1(Personagem personagemSelecionado);
-void fase2(Personagem personagemSelecionado);
-void fase3(Personagem personagemSelecionado);
-void fase4(Personagem personagemSelecionado);
-void fase5(Personagem personagemSelecionado);
-void fase6(Personagem personagemSelecionado);
+void fase1(Personagem *personagemSelecionado);
+void fase2(Personagem *personagemSelecionado);
+void fase3(Personagem *personagemSelecionado);
+void fase4(Personagem *personagemSelecionado);
+void fase5(Personagem *personagemSelecionado);
+void fase6(Personagem *personagemSelecionado);
 
 
 int main () {
@@ -219,93 +219,110 @@ Personagem timeDecepticons(void) {
     return decepticonSelecionado;
 }
 
+// fase 1 jogador inicia o jogo
 
+// FASE 1 - O INICIO
 void fase1(Personagem *personagemSelecionado) {
 
     printf("\n=================================================\n");
-    printf("                FASE 1 - O INICIO              ");
+    printf("                FASE 1 - O INICIO                ");
     printf("\n=================================================\n");
 
-    //historia p autobots
+    // HISTORIA DOS AUTOBOTS
     if (strcmp(personagemSelecionado->equipe, "Autobots") == 0) {
 
-        printf("Bem vindo a cidade de Nova York %s !\n", personagemSelecionado->nome);
-        digitar("Nao eh mais a mesma cidade ha anos, depois de muito tempo ajudando"
-                " os humanos, agora eles querem nos cacar. Nossa equipe esta separada em varios"
-                " lugares do mundo, se escondendo para sobreviver");
+        printf("\nBem vindo a cidade de Nova York, %s!\n",
+               personagemSelecionado->nome);
+
+        digitar("Nao eh mais a mesma cidade ha anos, depois de muito tempo ajudando "
+                "os humanos, agora eles querem nos cacar. Nossa equipe esta separada "
+                "em varios lugares do mundo, se escondendo para sobreviver.");
 
         int op;
 
         do {
-            printf("\nO que voce quer fazer? %s", personagemSelecionado->nome, "\n");
+            printf("\nO que voce quer fazer, %s?\n",
+                   personagemSelecionado->nome);
+
             printf("\n1 - Reunir a equipe\n");
             printf("2 - Seguir a jornada sozinho\n");
+
             scanf("%d", &op);
 
             if (op < 1 || op > 2) {
-                printf("Opcao invalida! Tente novamente");
+
+                printf("\nOpcao invalida! Tente novamente!\n");
+
+            } else if (op == 1) {
+
+                digitar("Voce emitiu um sinal e seus companheiros receberam! "
+                        "Se encontre com eles na proxima fase!");
+
+            } else {
+
+                digitar("Enquanto voce segue a sua jornada sozinho, algo se "
+                        "aproxima no ceu. E um aviao! Pior! E o Megatron! "
+                        "Ele disparou um missil contra voce!");
+
+                personagemSelecionado->vida -= 20;
+
+                printf("\nVoce sofreu danos devido a explosao do missil!\n");
+                printf("Sua vida esta em %d%%\n", personagemSelecionado->vida);
+                printf("Tome cuidado nas proximas fases!\n");
             }
 
-            else if (op == 1) {
-               digitar("Voce emitiu um sinal e seus companheiros receberam! "
-                       "Se encotre com eles na proxima fase!");
-            }
-            else {
-                digitar("Enquanto voce segue a sua joranda sozinho, algo se aproxima no ceu, e um aviao"
-                        " Pior! E o Megatron! Ele disparou uma 2 missil contra voce!");
+        } while (op < 1 || op > 2);
 
-                personagemSelecionado->vida -=  20;
-                printf("Voce sofreu danos devido a explosao do missil\n");
-                printf("Sua vida esta em %d%%", personagemSelecionado->vida);
-                printf("\nTome cuidado nas proximas fases!\n");
-            }
+    // HISTORIA DOS DECEPTICONS
+    } else {
 
+        printf("\nBem vindo a cidade de Nova York, %s!\n",
+               personagemSelecionado->nome);
 
-
-        }while (op < 1 || op > 2);
-
-    }
-
-
-    //historia p decepticon
-    else {
-
-        printf("Bem vindo a cidade de Nova York %s !\n", personagemSelecionado->nome);
-        digitar("Voce se aliou aos humanos e os convenceu que a raca autobot e uma ameaca para sobrevicencia"
-                " humana. Agora, junto ao humanos voce ira tentar acabar com os autobotos! So que os humanos ainda"
-                " nao sabem que apos eliminar os autobots, voce e os decepticon dominaram a terra.");
+        digitar("Voce se aliou aos humanos e os convenceu que a raca Autobot "
+                "e uma ameaca para a sobrevivencia humana. Agora, junto aos "
+                "humanos, voce ira tentar acabar com os Autobots! So que os "
+                "humanos ainda nao sabem que, apos eliminar os Autobots, "
+                "voce e os Decepticons dominarao a Terra.");
 
         int op;
 
         do {
-            printf("\nO que voce quer fazer? %s", personagemSelecionado->nome, "\n");
-            printf("\n1 - Ir em busca dos demais decepticons\n");
-            printf("2 - Tentar eliminar um autobot sozinho\n");
+            printf("\nO que voce quer fazer, %s?\n",
+                   personagemSelecionado->nome);
+
+            printf("\n1 - Ir em busca dos demais Decepticons\n");
+            printf("2 - Tentar eliminar um Autobot sozinho\n");
+
             scanf("%d", &op);
 
             if (op < 1 || op > 2) {
-                printf("Opcao invalida! Tente novamente");
-            }
 
-            else if (op == 1) {
+                printf("\nOpcao invalida! Tente novamente!\n");
+
+            } else if (op == 1) {
+
                 digitar("Voce emitiu um sinal e seus companheiros receberam! "
-                        "Se encotre com eles na proxima fase!");
+                        "Se encontre com eles na proxima fase!");
+
+            } else {
+
+                digitar("Voce encontrou o Autobot Hound e tentou ataca-lo, "
+                        "mas Hound eh esperto. Ele preparou uma armadilha "
+                        "com granadas. Voce se distraiu e pisou no fio que "
+                        "as ativou!");
+
+                personagemSelecionado->vida -= 20;
+
+                printf("\nVoce sofreu danos devido a explosao das granadas!\n");
+                printf("Sua vida esta em %d%%\n", personagemSelecionado->vida);
+                printf("Tome cuidado nas proximas fases!\n");
             }
-            else {
-                digitar("Voce encontrou o autobot Hound, voce tentou ataca-lo, mas Houd e esperto."
-                        "Ele preparou uma armadilha com granadas e voce se distraiu e pisou no fio que ativou elas!");
 
-                personagemSelecionado->vida -=  20;
-                printf("Voce sofreu danos devido a explosao das granadas\n");
-                printf("Sua vida esta em %d%%", personagemSelecionado->vida);
-                printf("\nTome cuidado nas proximas fases!\n");
-            }
-
-
-        }while (op < 1 || op > 2);
-
+        } while (op < 1 || op > 2);
     }
 }
+
 
 
 // fase 2, onde ha batalha
@@ -476,7 +493,7 @@ void fase3(Personagem *personagemSelecionado) {
             printf("\nDrift - Precisamos encontrar essa tecnologia antes que caia "
                    "nas maos dos Decepticons!\n");
 
-        } else if (personagemSelecionado->vida == 50) {
+        } else if (personagemSelecionado->vida <= 70) {
 
             digitar("O contra-ataque do escudo de Lockdown deixou voce gravemente "
                     "danificado.Mas felizmente voce encontrou seus companheiros e eles perceberam que voce precisa de ajuda.");
@@ -511,7 +528,7 @@ void fase3(Personagem *personagemSelecionado) {
     // HISTORIA DOS DECEPTICONS
     } else {
 
-        if (personagemSelecionado->vida > 80) {
+        if (personagemSelecionado->vida >= 80) {
 
             digitar("Depois do confronto com os Autobots, voce e os Decepticons "
                     "conseguem se reorganizar.");
@@ -530,7 +547,7 @@ void fase3(Personagem *personagemSelecionado) {
 
             printf("\nStarscream - Deixe isso comigo, Megatron!\n");
 
-        } else if (personagemSelecionado->vida == 50) {
+        } else if (personagemSelecionado->vida <= 70) {
 
             digitar("O confronto anterior deixou voce bastante danificado. "
                     "O contra-ataque do escudo comprometeu sua estrutura.");
@@ -558,7 +575,7 @@ void fase3(Personagem *personagemSelecionado) {
     }
 
     // Recuperacao, jogador escolhe se que se recuperar ou continuar historia danificado
-    if (personagemSelecionado->vida == 50) {
+    if (personagemSelecionado->vida <= 70) {
 
         int op;
 
@@ -595,117 +612,509 @@ void fase3(Personagem *personagemSelecionado) {
         }
     }
 
+}
+
+//fase 4, sera uma batalha
+
+void fase4(Personagem *personagemSelecionado) {
+
+    printf("\n=================================================\n");
+    printf("              FASE 4 - CONFRONTO                 ");
+    printf("\n=================================================\n");
+
+    // HISTORIA DOS AUTOBOTS
+    if (strcmp(personagemSelecionado->equipe, "Autobots") == 0) {
+
+        if (personagemSelecionado->vida > 70) {
+
+            digitar("Depois de investigar os planos dos Decepticons, "
+                    "voce e seus companheiros encontram Starscream.");
+
+            printf("\nStarscream - Finalmente encontrei voces! Ninguem vai escapar!\n");
+
+            digitar("Starscream ativa suas armas e se prepara para atacar. "
+                    "Drift e Crosshair se posicionam para ajudar voce.");
+
+        } else {
+
+            digitar("Mesmo danificado, voce precisa enfrentar Starscream novamente.");
+
+            printf("\nCrosshair - Voce ainda esta danificado! Tome cuidado!\n");
+
+            digitar("Starcream percebe sua condicao e aproveita a oportunidade "
+                    "para iniciar o ataque.");
+
+        }
+
+    // HISTORIA DOS DECEPTICONS
+    } else {
+
+        if (personagemSelecionado->vida > 70) {
+
+            digitar("Megatron envia voce para impedir que os Autobots destruam "
+                    "a tecnologia de rastreamento.");
+
+            printf("\nCroshairs - Nao permitiremos que voces utilizem "
+                   "essa tecnologia!\n");
+
+            digitar("Os Autobots aparecem e se preparam para defender a tecnologia. "
+                    "O confronto comeca!");
+
+        } else {
+
+            digitar("Mesmo danificado, voce recebe ordens de Megatron para "
+                    "enfrentar os Autobots.");
+
+            printf("\nMegatron - Nao me decepcione! Precisamos dessa tecnologia!\n");
+
+            digitar("Croshairs percebe que voce esta danificado e avanca "
+                    "para impedir sua missao.");
+
+        }
+    }
+
+    // ESCOLHAS DO JOGADOR
+    int op;
+
+    do {
+
+        printf("\nO que deseja fazer?\n");
+        printf("1 - Atacar\n");
+        printf("2 - Defender\n");
+        printf("3 - Fugir\n");
+
+        scanf("%d", &op);
+
+        if (op < 1 || op > 3) {
+            printf("\nOpcao invalida! Tente novamente.\n");
+        }
+
+    } while (op < 1 || op > 3);
+
+    switch (op) {
+
+        case 1:
+
+            if (personagemSelecionado->vida > 70) {
+
+                printf("\nVoce atacou seu inimigo e causou 30 pontos de dano!\n");
+
+            } else {
+
+                printf("\nVoce tentou atacar, mas recebeu um contra-ataque!\n");
+
+                personagemSelecionado->vida -= 30;
+
+                if (personagemSelecionado->vida < 0) {
+                    personagemSelecionado->vida = 0;
+                }
+
+                printf("Vida atual: %d\n", personagemSelecionado->vida);
+            }
+
+            break;
+
+        case 2:
+
+            printf("\nVoce ativou seu escudo e reduziu o dano recebido!\n");
+
+            personagemSelecionado->vida -= 20;
+
+            if (personagemSelecionado->vida < 0) {
+                personagemSelecionado->vida = 0;
+            }
+
+            printf("Vida atual: %d\n", personagemSelecionado->vida);
+
+            break;
+
+        case 3:
+
+            digitar("Voce decidiu fugir do confronto. "
+                    "Sera necessario encontrar outra maneira "
+                    "de continuar sua missao!");
+
+            break;
+    }
+
+}
+
+//fase 5, encontro com os dinobots
+
+
+void fase5(Personagem *personagemSelecionado) {
+
+    printf("\n=================================================\n");
+    printf("              FASE 5 - REFORCOS                  ");
+    printf("\n=================================================\n");
+
+    // HISTORIA DOS AUTOBOTS
+    if (strcmp(personagemSelecionado->equipe, "Autobots") == 0) {
+
+        digitar("Sabendo que a batalha final esta se aproximando, "
+                "voce decide procurar reforcos para enfrentar Megatron.");
+
+        digitar("Sua equipe encontra os Dinobots, um grupo de Transformers "
+                "extremamente poderosos liderados por Grimlock.");
+
+        printf("\nGrimlock - Quem ousa invadir nosso territorio?\n");
+
+        digitar("Grimlock nao confia em voce e decide testar sua forca "
+                "antes de aceitar qualquer alianca.");
+
+        if (personagemSelecionado->vida > 70) {
+
+            digitar("Mesmo diante da forca de Grimlock, voce consegue "
+                    "superar o desafio e derrota-lo.");
+
+            printf("\nGrimlock - Voce provou sua forca! Os Dinobots lutarao ao seu lado!\n");
+
+            digitar("Agora voce conta com a ajuda dos Dinobots para enfrentar "
+                    "Megatron na batalha final.");
+
+        } else {
+
+            digitar("Seu estado de combate nao permite enfrentar Grimlock "
+                    "em igualdade de condicoes. Ele consegue derrota-lo.");
+
+            printf("\nGrimlock - Voce nao e forte o suficiente! Nao lutaremos ao seu lado!\n");
+
+            digitar("Sem conseguir convencer Grimlock, voce precisa continuar "
+                    "sua missao sem a ajuda dos Dinobots.");
+        }
+
+    // HISTORIA DOS DECEPTICONS
+    } else {
+
+        digitar("Enquanto os Autobots procuram reforcos, voce recebe uma missao "
+                "de Megatron: encontrar a tumba onde Fallen esta adormecido.");
+
+        digitar("Depois de uma longa busca, voce finalmente encontra a tumba "
+                "e descobre que Fallen pode ser a chave para a vitoria dos Decepticons.");
+
+        if (personagemSelecionado->vida > 70) {
+
+            digitar("Voce consegue acessar a tumba e transfere um pouco do seu energon negro "
+                    "necessario para despertar Fallen.");
+
+            printf("\nFallen - Finalmente despertei! Os Autobots pagarao por isso!\n");
+
+            digitar("Com Fallen de volta, os Decepticons ganham um poderoso aliado.");
+
+            digitar("Enquanto isso, os humanos disponibilizam suas tropas "
+                    "e recursos para reforcar a frota Decepticon.");
+
+            printf("\nMegatron - Agora temos forca suficiente para destruir os Autobots!\n");
+
+        } else {
+
+            digitar("Sua vida esta baixa, voce nao consegue transferir seu energon negro. Apesar de suas tentativas, "
+                    "voce nao consegue despertar Fallen.");
+
+            printf("\nFallen continua adormecido em sua tumba.\n");
+
+            digitar("Mesmo sem conseguir reviver Fallen, voce consegue estabelecer "
+                    "contato com os humanos e garantir reforcos para a frota Decepticon.");
+
+            printf("\nMegatron - Nao conseguimos despertar Fallen, mas ainda temos "
+                   "os humanos ao nosso lado!\n");
+        }
+    }
 
 }
 
 
+//fase 6, o confronto final
 
-// funcao para iniciar a campanha, contem tambem o mapa das fases
-void iniciarCampanha(Personagem personagemSelecionado) {
+void fase6(Personagem *personagemSelecionado) {
+    printf("\n=================================================\n");
+    printf("          FASE 6 - O CONFRONTO FINAL             ");
+    printf("\n=================================================\n");
 
-    int mapa[2][3] = {
-        {1,2,3},
-        {4,5,6}
-    };
+    // HISTORIA DOS AUTOBOTS
+    if (strcmp(personagemSelecionado->equipe, "Autobots") == 0) {
 
-    for (int i = 0; i < 2; i++) {
+        digitar("A batalha final se aproxima. Megatron e os Decepticons "
+                "estao prontos para dominar a Terra.");
 
-        for (int j = 0; j < 3; j++) {
+        if (personagemSelecionado->vida >= 70) {
 
-            int fase = mapa[i][j];
+            digitar("Com os Dinobots ao seu lado, voce decide invadir "
+                    "uma torre de transmissao para revelar os planos de Megatron.");
 
-            switch (fase) {
+            digitar("Voce consegue acessar o sistema de transmissao e "
+                    "expor os verdadeiros planos dos Decepticons para toda a humanidade.");
 
-                case 1:
-                    fase1(&personagemSelecionado);
-                    break;
+            digitar("Ao descobrirem que estavam sendo manipulados, "
+                    "os humanos decidem abandonar Megatron e ajudar os Autobots.");
 
-                case 2:
-                    fase2(&personagemSelecionado);
-                    break;
+            printf("\nGrimlock - Autobots! Os Dinobots estao prontos para a batalha!\n");
 
-                case 3:
-                   fase3(&personagemSelecionado);
-                    break;
+            digitar("Grimlock reconhece sua coragem e decide compartilhar "
+                    "parte de sua energia com voce.");
 
-                case 4:
-                   // fase4(&personagemSelecionado);
-                    break;
+            personagemSelecionado->vida += 50;
 
-                case 5:
-                   // fase5(&personagemSelecionado);
-                    break;
+            printf("\nGrimlock concedeu 50 pontos de vida!\n");
+            printf("Vida atual: %d\n", personagemSelecionado->vida);
 
-                case 6:
-                   // fase6(&personagemSelecionado);
-                    break;
-            }
+            printf("Ao transferir um pouco de vida, Grimlock passou a voce a habilidade de transformar"
+                   "em um dinossauro!\n");
+
+
+            int opc;
+            do {
+
+                printf("O que voce deseja fazer?\n");
+                printf("1 - Me transformar em um T-Rex e atacar com tudo!\n");
+                printf("2 - Continuar no modo robo e me transformar no veiculo e ir com tudo\n");
+
+                scanf("%d", &opc);
+
+                if (opc < 1 || opc > 2) {
+                    printf("\nOpcao invalida! Tente novamente.\n");
+                }
+
+                if (opc == 1) {
+
+                    digitar("Agora, com os humanos e os Dinobots ao seu lado, "
+                    "voce parte para o confronto final.");
+
+                    digitar("Os Autobots enfrentam Fallen e todo o exercito Decepticon "
+                            "em uma batalha decisiva pela sobrevivencia da Terra.");
+
+                    printf("\n=================================================\n");
+                    printf("              VITORIA DOS AUTOBOTS              ");
+                    printf("\n=================================================\n");
+
+                    digitar("Com a ajuda de Grimlock, dos Dinobots e dos humanos, "
+                            "os Autobots conseguem derrotar Fallen e os Decepticons.");
+
+                    digitar("A Terra esta salva! Os Autobots finalmente conquistaram "
+                            "a vitoria e encerraram a ameaca de Megatron.");
+                }
+
+                else {
+
+                    digitar("O modo robo/veiculo nao foi o suficente!\n");
+                    digitar("Fallen usou uma tecnologia de seu cetro e roubo o energon de todos os autobots\n");
+                    printf("\n=================================================\n");
+                    printf("              DERROTA DOS AUTOBOTS              ");
+                    printf("\n=================================================\n");
+
+                    digitar("Megatron e Fallen derrotam os Autobots. "
+                            "A Terra cai nas maos dos Decepticons.");
+
+                    digitar("Sua jornada termina aqui. A humanidade perdeu "
+                            "sua ultima chance de salvacao.");
+                }
+
+            } while (opc < 1 || opc > 3);
+
+
+
+        } else {
+
+            digitar("Sem conseguir reunir forcas suficientes, voce parte "
+                    "diretamente para o confronto final.");
+
+            digitar("No campo de batalha, voce encontra Megatron, Fallen "
+                    "e todo o exercito Decepticon.");
+
+            digitar("Os humanos continuam ao lado dos Decepticons, "
+                    "aumentando ainda mais a forca do inimigo.");
+
+            digitar("Mesmo tentando resistir, os Autobots nao conseguem "
+                    "enfrentar tantos inimigos ao mesmo tempo.");
+
+            printf("\n=================================================\n");
+            printf("              DERROTA DOS AUTOBOTS              ");
+            printf("\n=================================================\n");
+
+            digitar("Megatron e Fallen derrotam os Autobots. "
+                    "A Terra cai nas maos dos Decepticons.");
+
+            digitar("Sua jornada termina aqui. A humanidade perdeu "
+                    "sua ultima chance de salvacao.");
         }
+
+    }
+    else {
+
+        // HISTORIA DOS DECEPTICONS
+        digitar("Megatron prepara o ataque definitivo contra os Autobots. "
+                "O destino da Terra sera decidido nesta batalha.");
+
+        if (personagemSelecionado->vida > 70) {
+
+            digitar("Com Fallen despertado e os humanos ao seu lado, "
+                    "os Decepticons possuem forca suficiente para iniciar "
+                    "a invasao definitiva.");
+
+            printf("\nMegatron - Chegou a hora de destruir os Autobots!\n");
+
+            digitar("Fallen assume seu lugar ao lado de Megatron e "
+                    "lidera o exercito Decepticon rumo a base dos Autobots.");
+
+            digitar("Ao chegar ao campo de batalha, voce encontra "
+                    "Optimus Prime liderando a resistencia.");
+
+            printf("\nOptimus Prime - Enquanto eu estiver de pe, "
+                   "voce nunca conquistara este planeta!\n");
+
+            digitar("A batalha comeca! Com Fallen e os humanos ao seu lado, "
+                    "os Decepticons conseguem superar a resistencia dos Autobots.");
+
+            printf("\n=================================================\n");
+            printf("             VITORIA DOS DECEPTICONS            ");
+            printf("\n=================================================\n");
+
+            digitar("Optimus Prime e os Autobots sao derrotados. "
+                    "Megatron finalmente conquista a Terra.");
+
+            digitar("A humanidade agora esta sob o dominio dos Decepticons. "
+                    "A era de Megatron comeca!");
+
+        } else {
+
+            digitar("Apesar de possuir os reforcos humanos, "
+                    "voce nao conseguiu despertar Fallen na tumba.");
+
+            printf("\nMegatron - Nao precisamos de Fallen! "
+                   "Nosso exercito sera suficiente!\n");
+
+            digitar("Os Decepticons partem para o ataque, "
+                    "mas encontram uma forte resistencia dos Autobots.");
+
+            digitar("Optimus Prime lidera seus companheiros "
+                    "e parte para enfrentar Megatron.");
+
+            printf("\nOptimus Prime - Sua tirania termina aqui, Megatron!\n");
+
+            digitar("Sem o poder de Fallen, os Decepticons nao conseguem "
+                    "superar a forca dos Autobots.");
+
+            printf("\n=================================================\n");
+            printf("             DERROTA DOS DECEPTICONS            ");
+            printf("\n=================================================\n");
+
+            digitar("Megatron e seu exercito sao derrotados. "
+                    "Os humanos abandonam os Decepticons e se unem aos Autobots.");
+
+            digitar("A Terra permanece livre e a ameaca Decepticon "
+                    "finalmente chega ao fim.");
+        }
+
     }
 }
 
-// funcao para iniciar o jogo
-void iniciarJogo(void) {
 
-    //iniciarHistoria();
+    // funcao para iniciar a campanha, contem tambem o mapa das fases
+    void iniciarCampanha(Personagem personagemSelecionado) {
 
-    int opcao;
-    Personagem roboEscolhido;
+        int mapa[2][3] = {
+            {1,2,3},
+            {4,5,6}
+        };
 
-    do {
-        printf("-------------------------------\n");
-        printf("1 - AUTOBOTS\n");
-        printf("2 - DECEPTICONS\n");
-        printf("-------------------------------\n");
-        printf("\nSelecione em qual equipe deseja lutar: ");
-        scanf("%d", &opcao);
+        for (int i = 0; i < 2; i++) {
 
-        if (opcao < 1 || opcao > 2) {
-            printf("ERROR! Opcao invalida! Tente novamente!\n");
+            for (int j = 0; j < 3; j++) {
+
+                int fase = mapa[i][j];
+
+                switch (fase) {
+
+                    case 1:
+                        fase1(&personagemSelecionado);
+                        break;
+
+                    case 2:
+                        fase2(&personagemSelecionado);
+                        break;
+
+                    case 3:
+                        fase3(&personagemSelecionado);
+                        break;
+
+                    case 4:
+                        fase4(&personagemSelecionado);
+                        break;
+
+                    case 5:
+                        fase5(&personagemSelecionado);
+                        break;
+
+                    case 6:
+                        fase6(&personagemSelecionado);
+                        break;
+                }
+            }
         }
+    }
 
-        else if (opcao == 1) {
-            roboEscolhido = timeAutobots();
-            iniciarCampanha(roboEscolhido);
-        }
+    // funcao para iniciar o jogo
+    void iniciarJogo(void) {
 
-        else {
-            roboEscolhido = timeDecepticons();
-            iniciarCampanha(roboEscolhido);
-        }
+        //iniciarHistoria();
 
-    } while (opcao < 1 || opcao > 2);
+        int opcao;
+        Personagem roboEscolhido;
+
+        do {
+            printf("-------------------------------\n");
+            printf("1 - AUTOBOTS\n");
+            printf("2 - DECEPTICONS\n");
+            printf("-------------------------------\n");
+            printf("\nSelecione em qual equipe deseja lutar: ");
+            scanf("%d", &opcao);
+
+            if (opcao < 1 || opcao > 2) {
+                printf("ERROR! Opcao invalida! Tente novamente!\n");
+            }
+
+            else if (opcao == 1) {
+                roboEscolhido = timeAutobots();
+                iniciarCampanha(roboEscolhido);
+            }
+
+            else {
+                roboEscolhido = timeDecepticons();
+                iniciarCampanha(roboEscolhido);
+            }
+
+        } while (opcao < 1 || opcao > 2);
 
 
-}
+    }
 
-// funcao do menu
-void menu(void) {
+    // funcao do menu
+    void menu(void) {
 
-    int opcao;
+        int opcao;
 
-    do {
-        printf("-------------------------------\n");
-        printf("TRANSFORMERS: A ERA DA EXTINCAO\n");
-        printf("-------------------------------\n\n");
-        printf("1 - Iniciar Jogo\n");
-        printf("2 - Instrucoes\n");
-        printf("3 - Creditos\n");
-        printf("4 - Sair\n");
-        printf("\nSelecione uma opcao acima: ");
-        scanf("%d", &opcao);
+        do {
+            printf("-------------------------------\n");
+            printf("TRANSFORMERS: A ERA DA EXTINCAO\n");
+            printf("-------------------------------\n\n");
+            printf("1 - Iniciar Jogo\n");
+            printf("2 - Instrucoes\n");
+            printf("3 - Creditos\n");
+            printf("4 - Sair\n");
+            printf("\nSelecione uma opcao acima: ");
+            scanf("%d", &opcao);
 
 
-        switch (opcao) {
+            switch (opcao) {
 
-            case 1:
-                iniciarJogo();
-                break;
+                case 1:
+                    iniciarJogo();
+                    break;
 
-            default:
-                printf("Opcao invalida! Tente novamente!\n");
-        }
+                default:
+                    printf("Opcao invalida! Tente novamente!\n");
+            }
 
-    } while (opcao < 1 || opcao > 4);
+        } while (opcao < 1 || opcao > 4);
 
-}
+    }
